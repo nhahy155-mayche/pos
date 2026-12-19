@@ -105,39 +105,27 @@ html, body {
   overflow-x: hidden;
   margin: 0;
   padding: 0;
+  touch-action: manipulation; /* Chặn tự zoom khi bấm nhanh + / - trên iPhone */
 }
 
-/* Lớp nền mờ phủ kín màn hình và căn giữa popup */
-#checkoutModal, .modal-overlay, [class*="modal"] {
-  position: fixed !important;
-  top: 0 !important;
+button {
+  touch-action: manipulation;
+}
+
+/* Sửa dứt điểm lỗi popup bị đẩy từ vạch 50% sang phải */
+#checkoutModal > div,
+.modal-content,
+.modal-card,
+.checkout-sheet {
   left: 0 !important;
   right: 0 !important;
-  bottom: 0 !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 16px !important; /* Khoảng cách cách lề màn hình */
-  box-sizing: border-box !important;
-  z-index: 9999 !important;
-}
-
-/* Nếu popup bị ẩn bằng class hidden hoặc style display: none */
-#checkoutModal.hidden, .modal-overlay.hidden {
-  display: none !important;
-}
-
-/* Khung nội dung popup thu gọn, bo góc và nằm giữa */
-#checkoutModal > div, .modal-content, .modal-card, .checkout-sheet {
-  position: relative !important;
-  width: 92% !important;           /* Rộng 92% màn hình (chừa 2 bên 4%) */
-  max-width: 380px !important;     /* Không quá to trên màn hình rộng */
-  max-height: 85dvh !important;    /* Không vượt quá 85% chiều cao */
-  overflow-y: auto !important;     /* Tự cuộn bên trong nếu nội dung dài */
-  margin: 0 auto !important;
-  border-radius: 20px !important;  /* Bo tròn đều 4 góc */
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 92vw !important;
+  max-width: 380px !important;
+  max-height: 85dvh !important;
+  overflow-y: auto !important;
+  border-radius: 20px !important;
   box-sizing: border-box !important;
   transform: none !important;
 }
